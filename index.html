@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>平安夜，寫給 2027</title>
+<meta name="claude:search" content="聖誕新年展望網站：學生回顧今年、寫下對 2027 年的展望，點亮聖誕樹頂的星星，再從樹上摘一個吊飾抽一句祝福，最後收到一封附上展望與祝福的 Email。紅底、飄雪，中央是一棵掛滿吊飾的聖誕樹。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root { color-scheme:light; --red:#a51d1d; --pine:#14573d; --gold:#fdd04c; --snow:#fff; --ink:#202020; }
+  * { box-sizing:border-box; min-width:0; }
+  body { margin:0; min-height:100vh; min-height:100dvh; background:var(--red); color:var(--snow); font:16px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif; overflow-x:clip; }
+  h1, h2 { margin:0; font-family:"LXGW WenKai TC","BiauKai","DFKai-SB","Kaiti TC",serif; font-weight:700; line-height:1.3; text-wrap:balance; }
+  h1 { font-size:36px; } h2 { font-size:30px; }
+  p { margin:0; }
+  .ph { display:inline-block; }
+  [hidden] { display:none !important; }
+  .kai { font-family:"LXGW WenKai TC","BiauKai","DFKai-SB","Kaiti TC",serif; overflow-wrap:anywhere; }
+
+  .stage { position:relative; overflow:hidden; min-height:100vh; min-height:100dvh; display:flex; flex-direction:column; }
+  .lights { height:58px; flex:none; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='58'%3E%3Cpath d='M0 6Q50 46 100 6T200 6' fill='none'/%3E%3Cpath d='M0 4Q100 52 200 4' fill='none' stroke='%23202020' stroke-width='2.5'/%3E%3Cg stroke='%23202020' stroke-width='1.5'%3E%3Cellipse cx='30' cy='25' rx='6' ry='9' fill='%23fdd04c'/%3E%3Cellipse cx='76' cy='37' rx='6' ry='9' fill='%23fff'/%3E%3Cellipse cx='124' cy='37' rx='6' ry='9' fill='%232f9e6b'/%3E%3Cellipse cx='170' cy='25' rx='6' ry='9' fill='%23fdd04c'/%3E%3C/g%3E%3C/svg%3E") repeat-x center top; }
+  .flakes i { position:absolute; top:-12px; border-radius:50%; background:#fff; opacity:.5; animation:fall linear infinite; pointer-events:none; }
+  @keyframes fall { to { transform:translate(30px,110vh); } }
+
+  main { position:relative; z-index:1; width:min(100% - 32px,480px); margin:0 auto; flex:1; display:flex; flex-direction:column; }
+  .view:focus { outline:none; }
+  .head { text-align:center; padding:12px 0 8px; }
+  .head p { margin-top:8px; }
+
+  .scene { position:relative; width:min(100%,370px,54vh); min-width:290px; margin:auto auto 0; aspect-ratio:400/452; }
+  .scene > svg { display:block; width:100%; height:100%; overflow:visible; }
+  .star { fill:none; stroke:#fff; stroke-width:4; stroke-linejoin:round; }
+  .lit .star { fill:var(--gold); stroke:var(--gold); }
+  .rays { stroke:var(--gold); stroke-width:4; stroke-linecap:round; opacity:0; transform-origin:200px 40px; }
+  .lit .rays { opacity:1; animation:shine 1s ease-out; }
+  @keyframes shine { from { opacity:0; transform:scale(.3); } }
+  .orn { position:absolute; width:46px; height:52px; margin:-10px 0 0 -23px; padding:0; border:0; background:none; transform-origin:50% 6px; }
+  .orn svg { display:block; width:100%; height:100%; }
+  .orn:disabled { opacity:1; }
+  .lit .orn:enabled { cursor:pointer; }
+  .orn:enabled:hover { transform:scale(1.2); }
+  .orn.picked { z-index:2; animation:swing .5s ease-in-out infinite alternate; }
+  @keyframes swing { from { transform:scale(1.35) rotate(-18deg); } to { transform:scale(1.35) rotate(18deg); } }
+
+  /* 雪地從畫面左右兩側一路延伸 */
+  .ground { position:relative; margin-top:-26px; padding:34px 0 28px; color:var(--ink); text-align:center; min-height:136px; }
+  .ground::before { content:""; position:absolute; z-index:-1; inset:0 -100vw -100vh; background:var(--snow); }
+  .btn { display:block; width:100%; min-height:54px; padding:12px 20px; border:0; border-radius:27px; background:var(--pine); color:#fff; font:700 18px/1.4 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif; cursor:pointer; }
+  .btn:hover { background:#0d402c; }
+  .link { display:block; min-height:44px; margin:4px auto 0; padding:8px 12px; border:0; background:none; color:inherit; font:inherit; text-decoration:underline; text-underline-offset:4px; cursor:pointer; }
+  :focus-visible { outline:3px solid var(--gold); outline-offset:3px; }
+  .ground :focus-visible, .paper :focus-visible { outline-color:var(--ink); }
+
+  .paper { background:var(--snow); color:var(--ink); padding:26px 22px 28px; margin:14px 0 40px; border-radius:6px; }
+  .paper h2 { color:var(--red); }
+  label { display:block; font-weight:700; margin:16px 0 4px; }
+  input, textarea { display:block; width:100%; border:0; border-bottom:2px solid var(--pine); border-radius:0; background:none; color:var(--ink); font:inherit; font-size:17px; padding:9px 2px; }
+  ::placeholder { color:#6b6b6b; opacity:1; }
+  textarea { height:160px; resize:vertical; font-size:20px; line-height:40px; padding:0 2px; border:0; background:repeating-linear-gradient(transparent 0 38px,#a9c8ba 38px 40px) local; }
+  .paper input:focus, .paper textarea:focus { outline:none; background-color:#fff6d9; }
+  .tip { font-size:15px; line-height:1.6; margin-bottom:6px; }
+  .foot { display:flex; justify-content:space-between; gap:12px; font-size:14px; margin-top:6px; }
+  .err { color:#a51d1d; font-weight:700; min-height:27px; margin:12px 0 6px; }
+  .privacy { font-size:14px; line-height:1.6; margin-top:14px; }
+
+  .open { animation:open .5s cubic-bezier(.2,.9,.3,1.2); }
+  @keyframes open { from { transform:scale(.6); opacity:0; } }
+  #result { text-align:center; }
+  #big { display:block; width:104px; height:118px; margin:-2px auto -30px; position:relative; }
+  #result .paper { margin:0; padding:46px 24px 30px; }
+  .saying { font-size:28px; line-height:1.6; margin-top:14px; text-wrap:balance; }
+  .wish { background:var(--pine); text-align:left; padding:20px 24px 24px; border-radius:0 0 6px 6px; margin-top:-6px; }
+  .wish h3 { margin:0 0 4px; font-size:16px; color:var(--gold); }
+  .wish p + h3 { margin-top:18px; }
+  .wish p { font-size:20px; line-height:1.8; white-space:pre-wrap; }
+  .sent { text-align:left; margin:20px 0 6px; } .sent b { overflow-wrap:anywhere; }
+  #result .link { margin-bottom:32px; }
+
+  @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none !important; transition:none !important; } .flakes i { top:auto; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="hook" fill="none" stroke="#fff" stroke-width="2"><path d="M23 12V2"/></g>
+    <symbol id="o0" viewBox="0 0 46 52"><use href="#hook"/><circle cx="23" cy="30" r="18" fill="#d9322b"/><path d="M5.500 26h35M5.500 34h35" stroke="#fff" stroke-width="4"/></symbol>
+    <symbol id="o1" viewBox="0 0 46 52"><use href="#hook"/><path d="M23 11c-10 0-12 9-12 17 0 7-3 9-5 12h34c-2-3-5-5-5-12 0-8-2-17-12-17z" fill="#fdd04c"/><circle cx="23" cy="44" r="5" fill="#fdd04c"/><path d="M8 36h30" stroke="#a51d1d" stroke-width="3"/></symbol>
+    <symbol id="o2" viewBox="0 0 46 52"><path d="M16 48V20a9 9 0 0 1 18 0v4" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/><path d="M16 48V20a9 9 0 0 1 18 0v4" fill="none" stroke="#d9322b" stroke-width="9" stroke-dasharray="6 7"/></symbol>
+    <symbol id="o3" viewBox="0 0 46 52"><use href="#hook"/><g fill="none" stroke="#c98544" stroke-linecap="round" stroke-width="10"><path d="M10 28h26M23 26v8M23 35l-8 11M23 35l8 11"/></g><circle cx="23" cy="17" r="10" fill="#c98544"/><g fill="#fff"><circle cx="19" cy="16" r="1.800"/><circle cx="27" cy="16" r="1.800"/><circle cx="23" cy="28" r="2"/><circle cx="23" cy="35" r="2"/></g><path d="M19 21q4 3 8 0" fill="none" stroke="#fff" stroke-width="1.800"/></symbol>
+    <symbol id="o4" viewBox="0 0 46 52"><use href="#hook"/><circle cx="23" cy="30" r="18" fill="#fdd04c"/><path d="M7 33l6-7 6 7 6-7 6 7 6-7 3 4" fill="none" stroke="#a51d1d" stroke-width="3.500" stroke-linejoin="round"/></symbol>
+    <symbol id="o5" viewBox="0 0 46 52"><path d="M14 10h18v20c0 4 8 6 8 12 0 5-4 7-9 7-10 0-17-6-17-14z" fill="#d9322b"/><rect x="11" y="7" width="24" height="10" rx="4" fill="#fff"/></symbol>
+    <symbol id="o6" viewBox="0 0 46 52"><use href="#hook"/><rect x="6" y="18" width="34" height="29" rx="2" fill="#fff"/><path d="M23 18v29M6 31h34" stroke="#d9322b" stroke-width="5"/><path d="M23 18c-4-9-13-8-12-3 1 3 7 3 12 3 5 0 11 0 12-3 1-5-8-6-12 3z" fill="none" stroke="#d9322b" stroke-width="3"/></symbol>
+    <symbol id="o7" viewBox="0 0 46 52"><use href="#hook"/><circle cx="23" cy="30" r="18" fill="#fff"/><g stroke="#2a7fb8" stroke-width="2.800" stroke-linecap="round"><path d="M23 18v24M12.600 24l20.800 12M12.600 36l20.800-12"/></g></symbol>
+    <symbol id="o8" viewBox="0 0 46 52"><path d="M12 14h18v13l4-4c4-3 9 2 6 6l-8 11v3H12z" fill="#fdd04c"/><rect x="9" y="40" width="26" height="9" rx="3" fill="#fff"/><path d="M12 22h18M12 30h18" stroke="#d9322b" stroke-width="3"/></symbol>
+  </defs>
+</svg>
+
+<div class="stage">
+  <div class="flakes" id="flakes" aria-hidden="true"></div>
+  <div class="lights" aria-hidden="true"></div>
+  <main>
+    <section class="view head" id="home" tabindex="-1">
+      <h1>平安夜，寫給 2027</h1>
+      <p>對今年的自己說些話，寫下新年的展望，點亮樹頂的星星，再從樹上摘一句祝福帶走。</p>
+    </section>
+
+    <section class="view head" id="draw" tabindex="-1" hidden>
+      <h2><span class="ph">星星亮了！</span><span class="ph">選一個吊飾吧</span></h2>
+      <p id="drawText">每個吊飾裡都藏著一句祝福。</p>
+    </section>
+
+    <div class="scene" id="scene">
+      <svg viewBox="0 0 400 452" aria-hidden="true">
+        <rect x="180" y="396" width="40" height="50" fill="#5c3018"/>
+        <g fill="#14573d">
+          <path d="M200 225 362 392Q322 418 281 398 240 420 200 400 160 420 119 398 78 418 38 392Z"/>
+          <path d="M362 392Q322 418 281 398 240 420 200 400 160 420 119 398 78 418 38 392" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/>
+          <path d="M200 125 320 278Q286 302 254 284 227 304 200 286 173 304 146 284 114 302 80 278Z" fill="#1a6b4b"/>
+          <path d="M320 278Q286 302 254 284 227 304 200 286 173 304 146 284 114 302 80 278" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/>
+          <path d="M200 52 278 170Q250 190 226 174 200 192 174 174 150 190 122 170Z" fill="#21805a"/>
+          <path d="M278 170Q250 190 226 174 200 192 174 174 150 190 122 170" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/>
+        </g>
+        <path class="rays" d="M200-14v-14M152 6l-11-10M248 6l11-10M140 44h-16M260 44h16"/>
+        <path class="star" d="M200 4l11 24 26 3-19 18 5 26-23-13-23 13 5-26-19-18 26-3z"/>
+        <g><rect x="70" y="408" width="62" height="42" fill="#fdd04c"/><path d="M101 408v42M70 428h62" stroke="#a51d1d" stroke-width="8"/><rect x="272" y="398" width="52" height="52" fill="#1a6b4b"/><path d="M298 398v52M272 424h52" stroke="#fdd04c" stroke-width="8"/></g>
+      </svg>
+    </div>
+
+    <div class="ground" id="ground">
+      <button class="btn" id="startBtn">開始寫</button>
+      <p class="err" id="drawErr" role="alert" hidden></p>
+      <button class="link" id="backBtn" hidden>回去改內容</button>
+    </div>
+
+    <section class="view paper" id="write" tabindex="-1" hidden>
+      <form id="form" novalidate>
+        <h2>寫給自己</h2>
+        <label for="review">回顧：對今年的自己說些話</label>
+        <p class="tip" id="reviewTip">可以是對今年的總結、想謝謝自己的事、捨不得忘記的瞬間、還放在心上的遺憾，或是一句遲來的「辛苦了」。</p>
+        <textarea id="review" class="kai" maxlength="300" aria-describedby="reviewTip"></textarea>
+        <div class="foot"><span>至少 5 個字</span><span><span id="reviewCount">0</span> / 300</span></div>
+        <label for="wish">新年展望：2027 的你想往哪裡去</label>
+        <p class="tip" id="wishTip">想完成的事、想成為的樣子，大小都可以。</p>
+        <textarea id="wish" class="kai" maxlength="300" aria-describedby="wishTip"></textarea>
+        <div class="foot"><span>至少 5 個字</span><span><span id="wishCount">0</span> / 300</span></div>
+        <label for="name">名字或暱稱</label>
+        <input id="name" maxlength="20" autocomplete="nickname">
+        <label for="email">Email</label>
+        <input id="email" type="email" maxlength="100" autocomplete="email" inputmode="email" placeholder="寫下的話和祝福會寄到這裡">
+        <p class="err" id="formErr" role="alert"></p>
+        <button class="btn">寫好了，點亮星星</button>
+        <p class="privacy">Email 只用來寄這封信。你的回顧和展望不會公開，只有老師的後台看得到。</p>
+      </form>
+    </section>
+
+    <section class="view" id="result" tabindex="-1" hidden>
+      <div class="open">
+        <svg id="big" aria-hidden="true"><use id="bigUse" href="#o0"/></svg>
+        <div class="paper"><h2>聖誕快樂！</h2><p class="saying kai" id="rBless"></p></div>
+      </div>
+      <div class="wish"><h3>你對今年的自己說</h3><p class="kai" id="rReview"></p><h3>你寫給 2027 的展望</h3><p class="kai" id="rWish"></p></div>
+      <p class="sent">祝福和你寫下的話會一起寄到 <b id="rEmail"></b>。幾分鐘後沒看到的話，找找垃圾信件匣。把信留著，明年平安夜再打開來看看。</p>
+      <button class="link" id="againBtn">換下一位同學寫</button>
+    </section>
+  </main>
+</div>
+
+<script>
+{
+  // 部署 Apps Script 後，把 /exec 結尾的網址貼在引號裡
+  const API_URL = 'https://script.google.com/macros/s/AKfycbxN67IUbrcp2hSvVYIYTtAI806jMipGy6ILlimM3QSV1eypvByFZzW6o1P7aXLGwiA7tg/exec';
+
+  const $ = id => document.getElementById(id);
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 12);
+  let entry = null;
+
+  // 雪花
+  $('flakes').innerHTML = Array.from({ length: 34 }, () => {
+    const s = 4 + Math.random() * 7, t = 9 + Math.random() * 10;
+    return `<i style="left:${Math.random() * 100}%;width:${s}px;height:${s}px;animation-duration:${t}s;animation-delay:-${Math.random() * t}s${calm ? `;top:${Math.random() * 70}vh` : ''}"></i>`;
+  }).join('');
+
+  // 吊飾：[左 %, 上 %, 名稱]
+  const ornaments = [
+    [42.5, 28, '條紋球'], [58, 28, '鈴鐺'], [32, 53, '拐杖糖'], [49.5, 47, '薑餅人'], [66, 53, '金色球'],
+    [26, 73.5, '聖誕襪'], [42, 72, '禮物'], [58, 72, '雪花球'], [74, 73.5, '手套']
+  ];
+  $('scene').insertAdjacentHTML('beforeend', ornaments.map(([x, y, n], i) =>
+    `<button class="orn" type="button" data-i="${i}" aria-label="摘下${n}" style="left:${x}%;top:${y}%" disabled><svg aria-hidden="true"><use href="#o${i}"/></svg></button>`).join(''));
+  const orns = [...document.querySelectorAll('.orn')];
+
+  function show(id) {
+    ['home', 'draw', 'write', 'result'].forEach(v => { $(v).hidden = v !== id; });
+    const tree = id === 'home' || id === 'draw';
+    $('scene').hidden = $('ground').hidden = !tree;
+    $('scene').classList.toggle('lit', id === 'draw');
+    $('startBtn').hidden = id !== 'home';
+    $('backBtn').hidden = id !== 'draw';
+    $('drawErr').hidden = true;
+    orns.forEach(o => { o.disabled = id !== 'draw'; o.classList.remove('picked'); });
+    scrollTo(0, 0);
+    $(id).focus({ preventScroll: true });
+  }
+
+  async function callApi(data) {
+    if (window.LFT_PREVIEW) return window.LFT_PREVIEW.draw(data);
+    if (!API_URL) return { ok: false, error: '網站還沒接上寄信系統，請跟老師說一聲。' };
+    // text/plain 可避免跨網域預檢；重試用同一個 id，後端不會重複寄信
+    for (let i = 0; ; i++) {
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(data)
+        });
+        const r = await res.json();
+        if (r.ok || !r.retry || i >= 2) return r;
+      } catch (e) {
+        if (i >= 2) return { ok: false, error: '連線不太順，請再選一次吊飾，不會重複寄信。' };
+      }
+      await wait(1500 * (i + 1) + Math.random() * 1500);
+    }
+  }
+
+  $('startBtn').addEventListener('click', () => show('write'));
+  $('backBtn').addEventListener('click', () => show('write'));
+  const count = () => ['review', 'wish'].forEach(id => { $(id + 'Count').textContent = $(id).value.length; });
+  $('form').addEventListener('input', count);
+
+  $('form').addEventListener('input', () => { $('formErr').textContent = ''; });
+
+  $('form').addEventListener('submit', ev => {
+    ev.preventDefault();
+    const v = { review: $('review').value.trim(), wish: $('wish').value.trim(), name: $('name').value.trim(), email: $('email').value.trim() };
+    const fail = (id, msg) => { $('formErr').textContent = msg; $(id).focus(); };
+    if (v.review.length < 5) return fail('review', '回顧再多寫一點，至少 5 個字。');
+    if (v.wish.length < 5) return fail('wish', '展望再多寫一點，至少 5 個字。');
+    if (/https?:\/\/|www\./i.test(v.review + v.wish + v.name)) return fail('wish', '內容不能放網址，請拿掉後再送出。');
+    if (!v.name) return fail('name', '填一下名字或暱稱，信裡會這樣稱呼你。');
+    if (!/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(v.email)) return fail('email', 'Email 格式不太對，再檢查一下。');
+    $('formErr').textContent = '';
+    // 內容沒改就沿用同一個 id，避免來回切換後重複寄信
+    const unchanged = entry && ['review', 'wish', 'name', 'email'].every(k => entry[k] === v[k]);
+    entry = { ...v, id: unchanged ? entry.id : newId() };
+    show('draw');
+  });
+
+  $('scene').addEventListener('click', async ev => {
+    const o = ev.target.closest('.orn');
+    if (!o || o.disabled) return;
+    orns.forEach(x => { x.disabled = true; });
+    o.classList.add('picked');
+    $('backBtn').hidden = $('drawErr').hidden = true;
+    $('drawText').textContent = '正在摘下來，等一下下…';
+    const [r] = await Promise.all([callApi(entry), wait(1500)]);
+    $('drawText').textContent = '每個吊飾裡都藏著一句祝福。';
+    if (r.ok) {
+      $('bigUse').setAttribute('href', '#o' + o.dataset.i);
+      // 在逗號後斷行，句子讀起來比較順
+      $('rBless').replaceChildren(...r.blessing.split(/(?<=，)/).map(t => {
+        const s = document.createElement('span');
+        s.className = 'ph';
+        s.textContent = t;
+        return s;
+      }));
+      $('rReview').textContent = entry.review;
+      $('rWish').textContent = entry.wish;
+      $('rEmail').textContent = entry.email;
+      show('result');
+      if (window.LFT_PREVIEW) window.LFT_PREVIEW.showMail({ ...entry, ...r });
+    } else {
+      show('draw');
+      $('drawErr').textContent = r.error;
+      $('drawErr').hidden = false;
+    }
+  });
+
+  $('againBtn').addEventListener('click', () => {
+    entry = null;
+    $('form').reset();
+    count();
+    show('home');
+    if (window.LFT_PREVIEW) window.LFT_PREVIEW.hideMail();
+  });
+}
+</script>
+</body>
+</html>
