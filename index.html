@@ -26,7 +26,7 @@
 
   main { position:relative; z-index:1; width:min(100% - 32px,480px); margin:0 auto; flex:1; display:flex; flex-direction:column; }
   .view:focus { outline:none; }
-  .head { text-align:center; padding:12px 0 8px; }
+  .head { text-align:center; padding:12px 0 36px; }
   .head p { margin-top:8px; }
 
   .scene { position:relative; width:min(100%,370px,54vh); min-width:290px; margin:auto auto 0; aspect-ratio:400/452; }
@@ -218,11 +218,11 @@
           body: JSON.stringify(data)
         });
         const r = await res.json();
-        if (r.ok || !r.retry || i >= 2) return r;
+        if (r.ok || !r.retry || i >= 4) return r;
       } catch (e) {
-        if (i >= 2) return { ok: false, error: '連線不太順，請再選一次吊飾，不會重複寄信。' };
+        if (i >= 4) return { ok: false, error: '連線不太順，請再選一次吊飾，不會重複寄信。' };
       }
-      await wait(1500 * (i + 1) + Math.random() * 1500);
+      await wait(1000 * (i + 1) + Math.random() * 2000);
     }
   }
 
